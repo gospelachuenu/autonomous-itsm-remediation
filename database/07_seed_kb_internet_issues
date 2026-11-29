@@ -1,0 +1,55 @@
+USE [d3353718];
+GO
+
+DECLARE @ArticleID INT;
+DECLARE @Step1ID INT, @Step2ID INT, @Step3ID INT, @Step4ID INT, @Step5ID INT, @Step6ID INT;
+
+INSERT INTO dbo.KB_Articles (Category, Title, Keywords)
+VALUES (
+    N'Network & Connectivity',
+    N'Internet Drop & DNS Resolver Cache Reset',
+    N'no internet, wifi connected no internet, dns error, website not loading, ipconfig flushdns, network reset, ethernet down, internet disconnected'
+);
+
+SET @ArticleID = SCOPE_IDENTITY();
+
+-- Step 1
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (@ArticleID, 1, N'Check Network Tray Connection Status', N'Click the Network icon in the bottom-right system tray to verify whether Windows reports active network connectivity and open Network & Internet settings.');
+SET @Step1ID = SCOPE_IDENTITY();
+
+-- Step 2
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (@ArticleID, 2, N'Open Command Prompt', N'Click the Windows Start search bar, type "command prompt", and select Open to launch the terminal.');
+SET @Step2ID = SCOPE_IDENTITY();
+
+-- Step 3
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (@ArticleID, 3, N'Execute DNS Cache Flush Command', N'Type ipconfig /flushdns into the Command Prompt window and press Enter to clear corrupted or outdated DNS records.');
+SET @Step3ID = SCOPE_IDENTITY();
+
+-- Step 4
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (@ArticleID, 4, N'Verify DNS Cache Cleared', N'Confirm the terminal displays "Successfully flushed the DNS Resolver Cache." before testing web access.');
+SET @Step4ID = SCOPE_IDENTITY();
+
+-- Step 5
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (@ArticleID, 5, N'Open Advanced Network Reset Settings', N'If internet connectivity remains down, go to Settings > Network & Internet > Status and click Network reset at the bottom.');
+SET @Step5ID = SCOPE_IDENTITY();
+
+-- Step 6
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (@ArticleID, 6, N'Reset Network Adapters & Restart PC', N'Click "Reset now" to reinstall all network adapters and reset networking components back to defaults. Save open work as Windows will restart.');
+SET @Step6ID = SCOPE_IDENTITY();
+
+-- Insert exact GitHub raw image URLs
+INSERT INTO dbo.KB_StepImages (StepID, ImageURL, Caption)
+VALUES
+(@Step1ID, N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Internet%20and%20DNS%20Issues/Gemini_Generated_Image_lp60t8lp60t8lp60.jpeg?raw=true', N'Step 1: Verify Network Tray Status'),
+(@Step2ID, N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Internet%20and%20DNS%20Issues/Gemini_Generated_Image_lp60t8lp60t8lp60%20(1).jpeg?raw=true', N'Step 2: Launch Command Prompt'),
+(@Step3ID, N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Internet%20and%20DNS%20Issues/Gemini_Generated_Image_lp60t8lp60t8lp60%20(2).jpeg?raw=true', N'Step 3: Run ipconfig /flushdns'),
+(@Step4ID, N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Internet%20and%20DNS%20Issues/Gemini_Generated_Image_lp60t8lp60t8lp60%20(3).jpeg?raw=true', N'Step 4: Confirm DNS Cache Flushed'),
+(@Step5ID, N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Internet%20and%20DNS%20Issues/Gemini_Generated_Image_lp60t8lp60t8lp60%20(5).jpeg?raw=true', N'Step 5: Select Network Reset in Status Settings'),
+(@Step6ID, N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Internet%20and%20DNS%20Issues/Gemini_Generated_Image_lp60t8lp60t8lp60%20(6).jpeg?raw=true', N'Step 6: Click Reset Now to Reinstall Adapters');
+GO
