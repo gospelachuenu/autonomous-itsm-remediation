@@ -1,0 +1,109 @@
+USE [d3353718];
+GO
+
+DECLARE @ArticleID INT;
+DECLARE @Step1ID INT, @Step2ID INT, @Step3ID INT, @Step4ID INT, @Step5ID INT, @Step6ID INT;
+
+INSERT INTO dbo.KB_Articles (Category, Title, Keywords)
+VALUES (
+    N'Endpoint Storage & Maintenance',
+    N'Low Disk Space & Storage Sense Self-Service Cleanup',
+    N'disk full, low disk space, c drive full, storage full, clean up space, storage sense, temporary files, out of space'
+);
+
+SET @ArticleID = SCOPE_IDENTITY();
+
+-- Step 1: Open the Start Menu
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (
+    @ArticleID,
+    1,
+    N'Open the Windows Start Menu',
+    N'Click the Start button (Windows logo) in the bottom-left corner of your taskbar (or press the Windows key on your keyboard).'
+);
+SET @Step1ID = SCOPE_IDENTITY();
+
+-- Step 2: Open Windows Settings
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (
+    @ArticleID,
+    2,
+    N'Open Windows Settings',
+    N'Click the gear-shaped Settings icon on the left-hand sidebar of the Start menu.'
+);
+SET @Step2ID = SCOPE_IDENTITY();
+
+-- Step 3: Select System Settings
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (
+    @ArticleID,
+    3,
+    N'Select System Settings',
+    N'On the Windows Settings home screen, click System (Display, sound, notifications, power).'
+);
+SET @Step3ID = SCOPE_IDENTITY();
+
+-- Step 4: Enable Storage Sense & Open Configuration
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (
+    @ArticleID,
+    4,
+    N'Enable Storage Sense and Open Configuration',
+    N'Select Storage in the left-hand menu, toggle Storage sense to On, and click Configure Storage Sense or run it now directly underneath.'
+);
+SET @Step4ID = SCOPE_IDENTITY();
+
+-- Step 5: Configure Cleanup Rules & Click Clean Now
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (
+    @ArticleID,
+    5,
+    N'Configure Cleanup Rules and Run Clean Now',
+    N'Ensure Delete temporary files that my apps aren''t using is checked, set your Recycle Bin retention schedule (e.g., 30 days), scroll down to Free up space now, and click Clean now.'
+);
+SET @Step5ID = SCOPE_IDENTITY();
+
+-- Step 6: Remove Remaining Temporary Files
+INSERT INTO dbo.KB_Steps (ArticleID, StepNumber, StepTitle, InstructionText)
+VALUES (
+    @ArticleID,
+    6,
+    N'Remove Remaining Temporary Files',
+    N'Click the back arrow to return to Settings > System > Storage, click Temporary files, check Recycle Bin, Temporary files, and Delivery Optimization Files, then click Remove files at the top.'
+);
+SET @Step6ID = SCOPE_IDENTITY();
+
+-- Attach all 6 GitHub raw screenshot URLs in exact sequence
+INSERT INTO dbo.KB_StepImages (StepID, ImageURL, Caption)
+VALUES
+(
+    @Step1ID,
+    N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Storage%20Cleanup%20Steps/Gemini_Generated_Image_y4kviny4kviny4kv.jpeg?raw=true',
+    N'Step 1: Click the Windows Start button in the bottom-left corner'
+),
+(
+    @Step2ID,
+    N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Storage%20Cleanup%20Steps/Gemini_Generated_Image_7tgsp7tgsp7tgsp7.jpeg?raw=true',
+    N'Step 2: Click the gear-shaped Settings icon on the Start menu sidebar'
+),
+(
+    @Step3ID,
+    N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Storage%20Cleanup%20Steps/Gemini_Generated_Image_mtmuxmmtmuxmmtmu.jpeg?raw=true',
+    N'Step 3: Click System in Windows Settings'
+),
+(
+    @Step4ID,
+    N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Storage%20Cleanup%20Steps/Gemini_Generated_Image_dvdgnrdvdgnrdvdg.jpeg?raw=true',
+    N'Step 4: Toggle Storage sense On and click Configure Storage Sense or run it now'
+),
+(
+    @Step5ID,
+    N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Storage%20Cleanup%20Steps/Gemini_Generated_Image_pazljhpazljhpazl.jpeg?raw=true',
+    N'Step 5: Verify temporary file and Recycle Bin rules, then click Clean now'
+),
+(
+    @Step6ID,
+    N'https://github.com/gospelachuenu/autonomous-itsm-remediation/blob/main/Storage%20Cleanup%20Steps/Gemini_Generated_Image_hda423hda423hda4.jpeg?raw=true',
+    N'Step 6: Select Recycle Bin, Temporary files, and Delivery Optimization Files, then click Remove files'
+);
+GO
